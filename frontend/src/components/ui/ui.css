@@ -1,0 +1,169 @@
+/* ---------- Frame: neon border + dark panel with cut corners ---------- */
+.frame {
+  --cut-size: 18px;
+  position: relative;
+  padding: 3px;
+  background: var(--c-accent);
+  clip-path: var(--cut);
+}
+.frame--thin { padding: 2px; }
+.frame--dim { background: var(--c-accent-dim); }
+.frame--small { --cut-size: 10px; }
+.frame__inner {
+  height: 100%;
+  background: var(--c-panel);
+  clip-path: var(--cut);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  --cut-size: 9px;
+  display: inline-flex;
+  padding: 2px;
+  border: 0;
+  background: var(--c-accent);
+  clip-path: var(--cut);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.btn__inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  width: 100%;
+  padding: 0.5em 1.1em;
+  color: var(--c-accent);
+  background: var(--c-panel);
+  clip-path: var(--cut);
+  white-space: nowrap;
+  transition: color 0.15s, background 0.15s;
+}
+.btn:hover:not(:disabled) { background: var(--c-white); }
+.btn:hover:not(:disabled) .btn__inner { color: var(--c-white); }
+.btn--primary .btn__inner { background: linear-gradient(180deg, rgba(90, 245, 255, 0.35), rgba(90, 245, 255, 0.12)), #0c0c0c; color: var(--c-white); }
+.btn--danger { background: var(--c-danger); }
+.btn--danger .btn__inner { color: var(--c-danger); }
+.btn--small { --cut-size: 6px; }
+.btn--small .btn__inner { padding: 0.3em 0.9em; font-size: 0.85em; }
+.btn--block { display: flex; width: 100%; }
+.btn:disabled { cursor: not-allowed; background: #3b5257; }
+.btn:disabled .btn__inner { color: #5f7c80; }
+
+/* ---------- Inputs ---------- */
+.field { display: flex; flex-direction: column; gap: 0.35rem; }
+.field__label { font-size: 0.85rem; color: var(--c-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+.input-frame { --cut-size: 10px; padding: 2px; background: var(--c-accent); clip-path: var(--cut); }
+.input-frame:focus-within { background: var(--c-white); }
+.input {
+  width: 100%;
+  border: 0;
+  padding: 0.7em 1em;
+  background: var(--c-panel);
+  clip-path: var(--cut);
+  color: var(--c-white);
+  text-align: center;
+}
+.input::placeholder { color: var(--c-accent); opacity: 0.8; }
+.input:focus { outline: none; }
+.input:focus::placeholder { color: transparent; }
+select.input { text-align: left; cursor: pointer; }
+select.input option { background: #0c0c0c; }
+
+/* ---------- Stepper (- n +) like the design mockup ---------- */
+.stepper { display: inline-flex; align-items: center; gap: 0.4rem; }
+.stepper__arrow {
+  width: 2.8rem;
+  height: 2rem;
+  border: 0;
+  padding: 2px;
+  background: var(--c-accent);
+  cursor: pointer;
+}
+.stepper__arrow span { display: flex; align-items: center; height: 100%; background: var(--c-panel); color: var(--c-accent); font-weight: 700; }
+.stepper__arrow--minus, .stepper__arrow--minus span { clip-path: polygon(100% 0, 100% 100%, 0 50%); }
+.stepper__arrow--minus span { justify-content: flex-end; padding-right: 0.5rem; }
+.stepper__arrow--plus, .stepper__arrow--plus span { clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.stepper__arrow--plus span { padding-left: 0.5rem; }
+.stepper__arrow:hover:not(:disabled) { background: var(--c-white); }
+.stepper__arrow:disabled { background: #3b5257; cursor: not-allowed; }
+.stepper__value { min-width: 2.4rem; padding: 0.2rem 0.4rem; border: 2px solid var(--c-accent); text-align: center; font-weight: 700; color: var(--c-white); }
+
+/* ---------- Modal ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(2, 10, 14, 0.66);
+  backdrop-filter: blur(2px);
+  animation: fade-in 0.15s ease-out;
+}
+.modal { --cut-size: 34px; width: min(100%, var(--modal-width, 560px)); max-height: calc(100vh - 2rem); display: flex; }
+.modal > .frame__inner { display: flex; flex-direction: column; width: 100%; height: auto; min-height: 0; }
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.6rem 0.8rem 1.6rem;
+  border-bottom: 2px solid var(--c-accent-soft);
+  color: var(--c-accent);
+}
+.modal__title { font-size: 1.35rem; }
+.modal__close {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  margin-right: 1.2rem;
+  border: 2px solid var(--c-accent);
+  background: transparent;
+  color: var(--c-accent);
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.modal__close:hover { border-color: var(--c-white); color: var(--c-white); }
+.modal__body { flex: 1 1 auto; padding: 1.2rem 1.6rem 1.8rem; overflow: auto; min-height: 0; }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* ---------- Toasts ---------- */
+.toasts { position: fixed; right: 1rem; bottom: 1rem; z-index: 300; display: flex; flex-direction: column; gap: 0.5rem; }
+.toast {
+  --cut-size: 10px;
+  min-width: 240px;
+  max-width: 360px;
+  padding: 2px;
+  background: var(--c-ok);
+  clip-path: var(--cut);
+  animation: fade-in 0.2s ease-out;
+}
+.toast--error { background: var(--c-danger); }
+.toast__inner { padding: 0.6rem 0.9rem; background: #0c0c0c; clip-path: var(--cut); font-size: 0.92rem; }
+
+/* ---------- Misc ---------- */
+.loading-screen { min-height: 100vh; display: grid; place-items: center; gap: 1rem; text-align: center; color: var(--c-accent); }
+.spinner { width: 46px; height: 46px; border: 3px solid var(--c-accent-soft); border-top-color: var(--c-accent); border-radius: 50%; animation: spin 0.9s linear infinite; margin: 0 auto 1rem; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.tabs { display: flex; gap: 0.25rem; flex-wrap: wrap; border-bottom: 2px solid var(--c-accent-soft); }
+.tab {
+  border: 0;
+  background: transparent;
+  padding: 0.55rem 1rem;
+  color: var(--c-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+.tab:hover { color: var(--c-white); }
+.tab[aria-selected='true'] { color: var(--c-accent); border-bottom-color: var(--c-accent); }
+
+.empty { padding: 1.2rem; text-align: center; color: var(--c-muted); border: 1px dashed var(--c-accent-soft); }
+.pill { display: inline-block; padding: 0.1em 0.55em; border: 1px solid currentColor; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; }

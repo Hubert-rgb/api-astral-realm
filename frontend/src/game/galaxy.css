@@ -1,0 +1,175 @@
+/* ---------------- Galaxy screen ---------------- */
+/* "Galaxies could use a space background, but emptier" (design doc): dark navy with sparse procedural stars. */
+.galaxy-screen {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 38% 72%, #fff6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 63% 28%, #fffa 50%, transparent 51%),
+    radial-gradient(1px 1px at 82% 64%, #fff7 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 12%, #fff5 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 88%, #fff6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 50% 50%, #fff5 50%, transparent 51%),
+    radial-gradient(ellipse 70% 45% at 60% 40%, rgba(66, 54, 140, 0.35), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 20% 80%, rgba(20, 90, 120, 0.25), transparent 70%),
+    #050914;
+  background-size: 420px 420px, 380px 380px, 520px 520px, 460px 460px, 300px 300px, 350px 350px, 610px 610px, 100% 100%, 100% 100%, auto;
+}
+
+.galaxy-map {
+  position: absolute;
+  inset: var(--nav-h) 0 0 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.galaxy-map:active { cursor: grabbing; }
+.galaxy-map__world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+
+.planet {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.15s;
+}
+.planet img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  pointer-events: none;
+  /* the source art has a light halo, blend it into space */
+  mix-blend-mode: screen;
+}
+.planet::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 2px solid var(--ring, transparent);
+  box-shadow: 0 0 12px var(--ring, transparent);
+  pointer-events: none;
+}
+.planet--mine { --ring: var(--c-mine); }
+.planet--enemy { --ring: var(--c-enemy); }
+.planet--neutral { --ring: rgba(154, 167, 176, 0.35); }
+.planet:hover, .planet.is-selected { transform: scale(1.08); filter: brightness(1.15); }
+.planet.is-selected::after { border-width: 3px; inset: -10px; }
+.planet.is-start::after { --ring: var(--c-ok); border-style: dashed; animation: pulse 1.6s ease-in-out infinite; }
+.planet.is-threatened::after { --ring: var(--c-warn); animation: pulse 0.9s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.35; transform: scale(1.08); } }
+
+.planet__label {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--c-text);
+  text-shadow: 0 1px 3px #000;
+  pointer-events: none;
+}
+.planet--mine .planet__label { color: var(--c-accent); }
+.planet--enemy .planet__label { color: var(--c-enemy); }
+.planet__alert { color: var(--c-warn); }
+
+.map-controls { position: absolute; right: 1rem; bottom: 1rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.map-controls button {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 2px solid var(--c-accent);
+  background: rgba(12, 12, 12, 0.85);
+  color: var(--c-accent);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.map-controls button:hover { border-color: var(--c-white); color: var(--c-white); }
+
+.galaxy-title { position: absolute; top: calc(var(--nav-h) + 0.8rem); right: 1rem; font-family: var(--font-display); color: var(--c-accent); letter-spacing: 0.06em; pointer-events: none; }
+.map-legend { position: absolute; left: 1rem; bottom: 1rem; display: flex; gap: 1rem; font-size: 0.8rem; color: var(--c-muted); pointer-events: none; }
+.legend::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 0.4rem; border-radius: 50%; border: 2px solid; vertical-align: -1px; }
+.legend--mine::before { border-color: var(--c-mine); }
+.legend--enemy::before { border-color: var(--c-enemy); }
+.legend--neutral::before { border-color: var(--c-neutral); }
+
+.start-hint, .connection-error {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--nav-h) + 1rem);
+  transform: translateX(-50%);
+  max-width: min(92vw, 560px);
+  padding: 0.7rem 1.1rem;
+  background: rgba(12, 12, 12, 0.9);
+  border: 2px solid var(--c-ok);
+  text-align: center;
+}
+.connection-error { top: auto; bottom: 1rem; border-color: var(--c-danger); }
+
+.notice { padding: 2rem; display: flex; flex-direction: column; gap: 1rem; align-items: center; color: var(--c-text); }
+
+/* ---------------- Empire side panel ---------------- */
+.empire {
+  position: absolute;
+  top: calc(var(--nav-h) + 0.8rem);
+  left: 0.8rem;
+  max-height: calc(100% - var(--nav-h) - 4.5rem);
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  z-index: 5;
+}
+.empire.is-open { width: min(300px, calc(100vw - 1.6rem)); }
+.empire__toggle {
+  align-self: flex-start;
+  padding: 0.35rem 0.8rem;
+  border: 2px solid var(--c-accent);
+  border-bottom: 0;
+  background: rgba(12, 12, 12, 0.92);
+  color: var(--c-accent);
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+.empire__body {
+  overflow: auto;
+  padding: 0.8rem;
+  border: 2px solid var(--c-accent);
+  background: rgba(12, 12, 12, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.empire__heading { font-size: 0.85rem; color: var(--c-accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+.empire ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.empire__planet {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.6rem;
+  align-items: center;
+  padding: 0.4rem;
+  border: 1px solid var(--c-accent-soft);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.empire__planet:hover { border-color: var(--c-accent); }
+.empire__planet img { grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; mix-blend-mode: screen; }
+.empire__planet-text { display: flex; gap: 0.5rem; align-items: baseline; }
+.empire__planet-stats { display: flex; gap: 0.8rem; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.empire__planet-stats span { display: inline-flex; align-items: center; gap: 0.2rem; }
+.empire__fleet li { display: flex; align-items: center; gap: 0.6rem; }
+.empire__events li { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.85rem; border-bottom: 1px solid var(--c-accent-soft); padding-bottom: 0.25rem; }
+.small { font-size: 0.8rem; }
+
+@media (max-width: 760px) {
+  .galaxy-title, .map-legend { display: none; }
+  .empire.is-open { width: calc(100vw - 1.6rem); }
+}

@@ -1,0 +1,114 @@
+/*
+ * Astral Realms visual language (taken from the existing web client and the design document):
+ * cyan neon frame (#5af5ff) around near-black panels with a soft teal gradient and cut corners.
+ */
+:root {
+  --c-accent: #5af5ff;
+  --c-accent-dim: #2a9aa3;
+  --c-accent-soft: rgba(90, 245, 255, 0.14);
+  --c-ink: #0c0c0c;
+  --c-panel: linear-gradient(180deg, rgba(0, 255, 209, 0.098) 0%, rgba(123, 247, 255, 0.03) 100%), #0c0c0c;
+  --c-text: #d9fbff;
+  --c-muted: #7fb3ba;
+  --c-white: #ffffff;
+
+  --c-industry: #ffb547;
+  --c-science: #b98cff;
+  --c-defence: #6dffa8;
+  --c-army: #ff6b6b;
+  --c-danger: #ff5c7a;
+  --c-ok: #6dffa8;
+  --c-warn: #ffd166;
+
+  --c-mine: #5af5ff;
+  --c-enemy: #ff5c7a;
+  --c-neutral: #9aa7b0;
+
+  --cut: polygon(0 0, calc(100% - var(--cut-size)) 0, 100% var(--cut-size), 100% 100%, var(--cut-size) 100%, 0 calc(100% - var(--cut-size)));
+  --cut-size: 18px;
+
+  --font-display: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --nav-h: 56px;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--c-text);
+  background: #07141f url('../assets/bg/menu.jpg') center / cover fixed no-repeat;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+a {
+  color: var(--c-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-white);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--c-accent-dim);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.muted {
+  color: var(--c-muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
